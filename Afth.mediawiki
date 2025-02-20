@@ -1,0 +1,482 @@
+(Copied from [https://esolangs.org/wiki/Afth] on 2025/02/19 at 8:43pm EST)
+
+=Afth=
+
+A Forth-inspired partially-esoteric language that emphasizes the component characters that make up word definitions.
+
+Currently in alpha-stage.
+
+==Syntax==
+
+===Command Groups and Full Line Commands===
+
+Most lines are made up sequences of command groups, each separated by one space between and no space at end.
+
+Some lines, however, are full line commands that follow a specific format.
+
+===Initial Letters Table===
+
+{| class="wikitable"
+!First Char
+!Cmd Group w/ Length or Full Line
+!Meaning
+|-
+|A-Z
+|2-5 chars
+|Word
+|-
+|'
+|2 chars
+|Single Char to be put on stack.
+|-
+|&#43;
+|2+ chars
+|Multiple bytes to be put on stack in one cell.
+|-
+|<,>,=
+|Prefix + 1-4 chars
+|Variable (Initial Char determines action)
+|-
+|!
+|2+ chars
+|Command is made up of Core Instruction Chars.
+|- 
+|;
+|2+ chars
+|"Command" is a comment word.
+|-
+|:
+|Full Line
+|Defines a word using Core Instruction Chars.
+|-
+|$
+|Full Line
+|Defines a variable.
+|-
+|"
+|Full Line
+|String input, one stack cell per char, written in top to bottom order.
+|-
+|#
+|Full Line
+|Line is a Comment
+|}
+
+===Arrays===
+
+There is a single array of signed 32-bit ints with 16384 elements.
+
+===Words===
+
+Words must start with a capital letter and be made up of 2-5 non-space Printable ASCII chars. 
+
+Sample Declaration:
+
+ :DUP sSS
+
+===Line-scope Variables===
+
+There are 7 line-scope variables that are all set to zero at the beginning of a new line (or when jumping to the beginning of the same line):
+
+t, tf, tg, th, ti, tk, tl.
+
+They can not be accessed by the programmer directly.
+
+===Variables===
+
+Variables are made up of 1-4 non-space Printable ASCII chars.
+
+Variables must be initialized with a value when declared, and must be declared before use.
+
+Sample Declaration:
+
+ $i 00
+
+Sample being called to replace it's contents with that of the top of the stack without changing it:
+
+ =i
+
+When called, prefix character determines action:
+
+{| class="wikitable"
+!Prefix Char
+!Action
+|-
+|<
+|Puts value of variable on top of stack.
+|-
+|>
+|Pops value off top of stack and puts it in variable.
+|-
+|=
+|Copies top value from stack and puts it in variable.
+|}
+
+===Jumping===
+
+When jumping from one line to another or to the beginning of the same line, the entire line is executed before jumping.
+
+This is a "feature" that a programmer should be aware of.
+
+If no jump is made, the program will auto-jump to the next line.
+
+The code <code>_^K_j</code> at the end of a line forces the program into an infinite loop on current line.
+
+==Core Instructions==
+
+{| class="wikitable"
+!Char
+!Command Name
+!Python-like Pseudo-code
+|-
+|<code>s</code>
+|rcore_t_s
+|t=stack.pop()
+|-
+|<code>S</code>
+|rcore_s_t
+|stack.append(t)
+|-
+|<code>t</code>
+|rcore_t_s2
+|t=stack2.pop()
+|-
+|<code>T</code>
+|rcore_s2_t
+|stack2.append(t)
+|-
+|<code>f</code>
+|rcore_t_f
+|t=tf
+|-
+|<code>F</code>
+|rcore_f_t
+|tf=t
+|-
+|<code>g</code>
+|rcore_t_g
+|t=tg
+|-
+|<code>G</code>
+|rcore_g_t
+|tg=t
+|-
+|<code>h</code>
+|rcore_t_h
+|t=th
+|-
+|<code>H</code>
+|rcore_h_t
+|th=t
+|-
+|<code>i</code>
+|rcore_t_i
+|t=ti
+|-
+|<code>I</code>
+|rcore_i_t
+|ti=t
+|-
+|<code>k</code>
+|rcore_t_k
+|t=tk
+|-
+|<code>K</code>
+|rcore_k_t
+|tk=t
+|-
+|<code>l</code>
+|rcore_t_l
+|t=tl
+|-
+|<code>L</code>
+|rcore_l_t
+|tl=t
+|-
+|<code>z</code>
+|rcore_zte
+|if(t==0) tk=1; else tk=0
+|-
+|<code>Z</code>
+|rcore_ztg
+|if(t>0) tk=1; else tk=0
+|-
+|<code>j</code>
+|rcore_jnz_r
+|if(tk!=0) goto line# (line+t)
+|-
+|<code>J</code>
+|rcore_jnz_a
+|if(tk!=0) goto line# t
+|-
+|<code>q</code>
+|rcore_quit
+|sys.exit(t)
+|-
+|<code>Q</code>
+|rcore_quit_ifkz
+|if(tk==0) sys.exit(t)
+|-
+|<code>n</code>
+|rcore_not_tk
+|tk = NOT tk
+|-
+|<code>N</code>
+|rcore_not_tl
+|tl = NOT tl
+|-
+|<code>a</code>
+|rcore_and_tk
+|tk = tk AND tl
+|-
+|<code>A</code>
+|rcore_and_tl
+|tl = tk AND tl
+|-
+|<code>o</code>
+|rcore_or_tk
+|tk = tk OR tl
+|-
+|<code>O</code>
+|rcore_or_tl
+|tl = tk OR tl
+|-
+|<code>x</code>
+|rcore_xor_tk
+|tk = tk XOR tl
+|-
+|<code>X</code>
+|rcore_xor_tl
+|tl = tk XOR tl
+|-
+|<code>_</code>
+|rcore_t_zero
+|t=0
+|-
+|<code>^</code>
+|rcore_t_inc
+|t=t+1
+|-
+|<code>v</code>
+|rcore_t_dec
+|t=t-1
+|-
+|<code><</code>
+|rcore_t_shl
+|t=t*2
+|-
+|<code>></code>
+|rcore_t_shr
+|t=t//2
+|-
+|<code>&#124;</code>
+|rcore_t_abs
+|t=abs(t)
+|-
+|<code>-</code>
+|rcore_t_flipsign
+|t=t*-1
+|-
+|<code>+</code>
+|rmath_t_tl_add
+|t=t+tl
+|-
+|<code>*</code>
+|rmath_t_tl_mul
+|t=t*tl
+|-
+|<code>/</code>
+|rmath_t_tl_idiv
+|t=t//tl
+|-
+|<code>%</code>
+|rmath_t_tl_mod
+|t=t%tl
+|-
+|<code>p</code>
+|rmath_t_tl_pow
+|t=math.floor(pow(t,tl))
+|-
+|<code>P</code>
+|rmath_t_tl_log
+|t=math.floor(math.log(t,tl))
+|-
+|<code>b</code>
+|rbarr_t_b_tl
+|t=b[tl]
+|-
+|<code>B</code>
+|rbarr_b_t_tl
+|b[tl]=t
+|-
+|<code>c</code>
+|rbarr_t_wordnum_tl_b
+|get wordnum from t%4+2 chars in array b starting at index tl ; store wordnum to t
+|-
+|<code>C</code>
+|rbarr_t_varnum_tl_b
+|get varnum from t%4+1 chars in array b starting at index tl ; store varnum to t
+|-
+|<code>d</code>
+|rbarr_word_b
+|make new word with name (in wordnum form) in b[t] and valid chars starting at b[t+1] 
+|-
+|<code>D</code>
+|rbarr_var_b
+|make new var with name (in varnum format) in b[t] and value of b[t+1]
+|-
+|<code>u</code>
+|rxtra_t_uptime_s
+|t=math.floor(time.monotonic())
+|-
+|<code>U</code>
+|rxtra_t_uptime_ns
+|t=time.monotonic_ns()%1000000000
+|-
+|<code>r</code>
+|rxtra_t_randint
+|t=random.randint(0,t-1)
+|-
+|<code>R</code>
+|rxtra_t_randseed
+|random.seed(t)
+|-
+|<code>w</code>
+|rxtio_t_in_char
+|t=sys.stdin.read(1)
+|-
+|<code>W</code>
+|rxtio_t_in_int
+|codeblock that inputs a base-10 int and stores it to t
+|-
+|<code>y</code>
+|rxtio_t_out_char
+|sys.stdout.write(t)
+|-
+|<code>Y</code>
+|rxtio_t_out_int
+|codeblock that outputs t as a base-10 int
+|-
+|<code>m</code>
+|rxtio_t_in_hex
+|codeblock that inputs a base-16 int and stores it to t
+|-
+|<code>M</code>
+|rxtio_t_out_hex
+|codeblock that outputs t as a base-16 int
+|-
+|<code>e</code>
+|rmeta_run_word_t
+|runs word with name (in wordnum format) in t; t=(sum of return vals)%256 (usually 0). Note: any word whose code contains the char 'e' will not run properly here.
+|-
+|<code>E</code>
+|rmeta_t_var
+|value of var with name (in varnum format) in t is stored to t.
+|}
+
+==Predefined Words==
+
+{| class="wikitable"
+!Word
+!Char String
+!Meaning
+|-
+|<code>NUL</code>
+|<code> </code>
+|Does Nothing
+|-
+|<code>A+</code>
+|<code>sLs+S</code>
+|Addition
+|-
+|<code>A-</code>
+|<code>s-Ls+S</code>
+|Subtraction
+|-
+|<code>A*</code>
+|<code>sLs*S</code>
+|Multiplication
+|-
+|<code>A/</code>
+|<code>sLs/S</code>
+|Int Division
+|-
+|<code>A%</code>
+|<code>sLs%S</code>
+|Modulus
+|-
+|<code>Ic</code>
+|<code>wS</code>
+|Char in
+|-
+|<code>Oc</code>
+|<code>sy</code>
+|Char out
+|-
+|<code>Id</code>
+|<code>WS</code>
+|Int in (dec)
+|-
+|<code>Od</code>
+|<code>sY</code>
+|Int out (dec)
+|-
+|<code>Ih</code>
+|<code>mS</code>
+|Int in (hex)
+|-
+|<code>Oh</code>
+|<code>sM</code>
+|Int out (hex)
+|-
+|<code>END</code>
+|<code>_q</code>
+|Quits Program
+|-
+|<code>ABS</code>
+|<code>s&#124;S</code>
+|Makes num on top of stack positive.
+|-
+|<code>NEG</code>
+|<code>s&#124;-S</code>
+|Makes num on top of stack negative.
+|}
+
+==Examples==
+
+===[[Hello, World!]]===
+
+A simple Hello World:
+
+ :RUN svFsyfSK_j
+ +0a
+ "Hello, World!
+ +0e
+ RUN
+ END
+
+The above without "words":
+
+ +0a
+ "Hello, World!
+ +0e
+ !svFsyfSK_j
+ !_q
+
+===Add Two Numbers===
+
+This adds two base-10 numbers and outputs the result in base-10:
+
+ Id Id A+ Od END
+
+The above without "words":
+
+ !WS !WS !sLs+S !sY !_q
+
+Which is equivalent to:
+
+ !WSWSsLs+SsY_q
+
+Which can be simplified to:
+
+ !WSWLs+Y_q
