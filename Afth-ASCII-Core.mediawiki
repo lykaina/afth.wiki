@@ -1,3 +1,5 @@
+(Source is [https://esolangs.org/wiki/Afth/ASCII-Core])
+
 =Afth/ASCII-Core=
 
 ==ASCII-Sorted Core Instructions==
