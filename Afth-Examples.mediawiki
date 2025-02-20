@@ -1,3 +1,5 @@
+(Source is [https://esolangs.org/wiki/Afth/Examples])
+
 =Afth/Examples=
 
 ==Examples==
