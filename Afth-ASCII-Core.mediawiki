@@ -2,6 +2,8 @@
 
 ==ASCII-Sorted Core Instructions==
 
+Entries without Command Names or Code denote currently-unused chars.
+
 {| class="wikitable"
 !Char
 !Command Name
