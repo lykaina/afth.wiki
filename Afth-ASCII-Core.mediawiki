@@ -245,7 +245,7 @@
 |rcore_zte
 |if(t==0) tk=1; else tk=0
 |-
-|<code>&#124;</code>
+|<code>|</code>
 |rcore_t_abs
 |t=abs(t)
 |}
