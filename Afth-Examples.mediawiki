@@ -1,0 +1,38 @@
+==Examples==
+
+===[[Hello, World!]]===
+
+A simple Hello World:
+
+ :RUN svFsyfSK_j
+ +0a
+ "Hello, World!
+ +0e
+ RUN
+ END
+
+The above without "words":
+
+ +0a
+ "Hello, World!
+ +0e
+ !svFsyfSK_j
+ !_q
+
+===Add Two Numbers===
+
+This adds two base-10 numbers and outputs the result in base-10:
+
+ Id Id A+ Od END
+
+The above without "words":
+
+ !WS !WS !sLs+S !sY !_q
+
+Which is equivalent to:
+
+ !WSWSsLs+SsY_q
+
+Which can be simplified to:
+
+ !WSWLs+Y_q
