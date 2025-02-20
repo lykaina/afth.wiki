@@ -38,3 +38,18 @@ Which is equivalent to:
 Which can be simplified to:
 
  !WSWLs+Y_q
+
+===Cat===
+
+A simple Cat program:
+
+ :LOOP _^K_j
+ Ic Oc LOOP
+
+Without "Words":
+
+ !wS !sy !_^K_j
+
+Above simplified:
+
+ !wy_^K_j
