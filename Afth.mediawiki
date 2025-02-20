@@ -444,7 +444,7 @@ The code <code>_^K_j</code> at the end of a line forces the program into an infi
 
 ==Examples==
 
-===[[Hello, World!]]===
+===Hello, World!===
 
 A simple Hello World:
 
