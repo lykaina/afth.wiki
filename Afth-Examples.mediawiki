@@ -1,6 +1,6 @@
 ==Examples==
 
-===[[Hello, World!]]===
+===Hello, World!===
 
 A simple Hello World:
 
