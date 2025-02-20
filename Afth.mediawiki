@@ -1,4 +1,4 @@
-(Copied from [https://esolangs.org/wiki/Afth] on 2025/02/19 at 10:16pm EST)
+(Source is [https://esolangs.org/wiki/Afth])
 
 =Afth=
 
