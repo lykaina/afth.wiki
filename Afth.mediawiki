@@ -60,6 +60,14 @@ Some lines, however, are full line commands that follow a specific format.
 |Line is a Comment
 |}
 
+===Stacks===
+
+There are two LIFO stacks that start empty.
+
+The reference interpreter does not currently have protections against stack underrun.
+
+As Afth lacks interactivity, there is no core instruction that views the stack contents without changing it.
+
 ===Arrays===
 
 There is a single array of signed 32-bit ints with 16384 elements.
