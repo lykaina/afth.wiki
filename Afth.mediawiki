@@ -1,4 +1,4 @@
-(Copied from [https://esolangs.org/wiki/Afth] on 2025/02/19 at 9:00pm EST)
+(Copied from [https://esolangs.org/wiki/Afth] on 2025/02/19 at 10:16pm EST)
 
 =Afth=
 
@@ -123,6 +123,8 @@ If no jump is made, the program will auto-jump to the next line.
 The code <code>_^K_j</code> at the end of a line forces the program into an infinite loop on current line.
 
 ==Core Instructions==
+
+[[Afth/ASCII-Core|Click here for a copy of this table, ASCII-Sorted]]
 
 {| class="wikitable"
 !Char
@@ -444,39 +446,4 @@ The code <code>_^K_j</code> at the end of a line forces the program into an infi
 
 ==Examples==
 
-===Hello, World!===
-
-A simple Hello World:
-
- :RUN svFsyfSK_j
- +0a
- "Hello, World!
- +0e
- RUN
- END
-
-The above without "words":
-
- +0a
- "Hello, World!
- +0e
- !svFsyfSK_j
- !_q
-
-===Add Two Numbers===
-
-This adds two base-10 numbers and outputs the result in base-10:
-
- Id Id A+ Od END
-
-The above without "words":
-
- !WS !WS !sLs+S !sY !_q
-
-Which is equivalent to:
-
- !WSWSsLs+SsY_q
-
-Which can be simplified to:
-
- !WSWLs+Y_q
+[[Afth/Examples|Section moved to here.]]
