@@ -1,1 +1,9 @@
 Welcome to the [[Afth]] wiki!
+
+Pages from this wiki are synced with and mirrored at:
+
+[https://esolangs.org/wiki/Afth]
+
+[https://esolangs.org/wiki/Afth/ASCII-Core]
+
+[https://esolangs.org/wiki/Afth/Examples]
