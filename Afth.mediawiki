@@ -21,43 +21,43 @@ Some lines, however, are full line commands that follow a specific format.
 !Cmd Group w/ Length or Full Line
 !Meaning
 |-
-|A-Z
+|<code>A</code>-<code>Z</code>
 |2-5 chars
 |Word
 |-
-|'
+|<code>'</code>
 |2 chars
 |Single Char to be put on stack.
 |-
-|&#43;
+|<code>#</code>
 |2+ chars
 |Multiple bytes to be put on stack in one cell.
 |-
-|<,>,=
+|<code><</code>,<code>></code>,<code>=</code>
 |Prefix + 1-4 chars
 |Variable (Initial Char determines action)
 |-
-|!
+|<code>!</code>
 |2+ chars
 |Command is made up of Core Instruction Chars.
 |- 
-|;
+|<code>;</code>
 |2+ chars
 |"Command" is a comment word.
 |-
-|:
+|<code>:</code>
 |Full Line
 |Defines a word using Core Instruction Chars.
 |-
-|$
+|<code>$</code>
 |Full Line
 |Defines a variable.
 |-
-|"
+|<code>"</code>
 |Full Line
 |String input, one stack cell per char, written in top to bottom order.
 |-
-|#
+|<code>#</code>
 |Full Line
 |Line is a Comment
 |}
@@ -271,7 +271,7 @@ The code <code>_^K_j</code> at the end of a line forces the program into an infi
 |rcore_t_shr
 |t=t//2
 |-
-|<code>&#124;</code>
+|<code>|</code>
 |rcore_t_abs
 |t=abs(t)
 |-
@@ -436,11 +436,11 @@ The code <code>_^K_j</code> at the end of a line forces the program into an infi
 |Quits Program
 |-
 |<code>ABS</code>
-|<code>s&#124;S</code>
+|<code>s|S</code>
 |Makes num on top of stack positive.
 |-
 |<code>NEG</code>
-|<code>s&#124;-S</code>
+|<code>s|-S</code>
 |Makes num on top of stack negative.
 |}
 
