@@ -1,8 +1,8 @@
-(Copied from [https://esolangs.org/wiki/Afth] on 2025/02/19 at 8:43pm EST)
+(Copied from [https://esolangs.org/wiki/Afth] on 2025/02/19 at 9:00pm EST)
 
 =Afth=
 
-A Forth-inspired partially-esoteric language that emphasizes the component characters that make up word definitions.
+A Forth-inspired partially-esoteric language created by Sara Berman that emphasizes the component characters that make up word definitions.
 
 Currently in alpha-stage.
 
