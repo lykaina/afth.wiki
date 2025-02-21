@@ -120,9 +120,9 @@ When called, prefix character determines action:
 
 ===Jumping===
 
-When jumping from one line to another or to the beginning of the same line, the entire line is executed before jumping. This is a bug in the reference interpreter that the developer needs to find a way to fix.
+When jumping from one line to another or to the beginning of the same line, any further instructions in the current word or later words on that line are ignored.
 
-If no jump is made, the program will auto-jump to the next line.
+If no jump is made, the program will auto-jump to the next line after execution of the line is complete, as if the code <code>_^K_^j</code> were present at the end of the line.
 
 The code <code>_^K_j</code> at the end of a line forces the program into an infinite loop on current line.
 
