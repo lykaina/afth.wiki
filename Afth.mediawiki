@@ -153,6 +153,14 @@ The code <code>_^K_j</code> at the end of a line forces the program into an infi
 |rcore_s2_t
 |stack2.append(t)
 |-
+|<code>.</code>
+|rcore_t_len_s
+|t=len(stack)
+|-
+|<code>:</code>
+|rcore_t_len_s2
+|t=len(stack2)
+|-
 |<code>f</code>
 |rcore_t_f
 |t=tf
