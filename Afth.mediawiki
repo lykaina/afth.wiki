@@ -120,9 +120,7 @@ When called, prefix character determines action:
 
 ===Jumping===
 
-When jumping from one line to another or to the beginning of the same line, the entire line is executed before jumping.
-
-This is a "feature" that a programmer should be aware of.
+When jumping from one line to another or to the beginning of the same line, the entire line is executed before jumping. This is a bug in the reference interpreter that the developer needs to find a way to fix.
 
 If no jump is made, the program will auto-jump to the next line.
 
