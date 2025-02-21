@@ -76,3 +76,15 @@ Since the 'y' instruction does not change the value of the line-scope variable '
 
  !wyF_^<<^<-Lf+K_j
  !_q
+
+Another way of writing the Echo program is:
+
+ :DUP sSS
+ :L_NZ sK_j
+ Ic DUP Oc +0a A- L_NZ
+ END
+
+Which, when fully simplified, is:
+
+ !wSy +0a !s-Ls+K_j
+ !_q
