@@ -35,7 +35,7 @@ Which is equivalent to:
 
  !WSWSsLs+SsY_q
 
-Which can be simplified to:
+Which can be simplified to this by removing 'Ss' sequences:
 
  !WSWLs+Y_q
 
@@ -50,6 +50,29 @@ Without "Words":
 
  !wS !sy !_^K_j
 
-Above simplified:
+Above simplified to not have 'Ss' sequences:
 
  !wy_^K_j
+
+===Echo===
+
+Similar to the Cat program, the Echo program outputs input, but then quits after outputting an LF
+
+ :DUP sSS
+ Ic DUP Oc !sF_^<<^<-Lf+K_j
+ END
+
+Above without words:
+
+ !wS !sSS !sy !sF_^<<^<-Lf+K_j
+ !_q
+
+Above without 'Ss' sequences:
+
+ !wSysF_^<<^<-Lf+K_j
+ !_q
+
+Since the 'y' instruction does not change the value of the line-scope variable 't', the above can be simplified to this:
+
+ !wyF_^<<^<-Lf+K_j
+ !_q
