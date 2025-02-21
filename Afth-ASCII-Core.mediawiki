@@ -62,8 +62,8 @@ Entries without Command Names or Code denote currently-unused chars.
 |t=t*-1
 |-
 |<code>.</code>
-|
-|
+|rcore_t_len_s
+|t=len(stack)
 |-
 |<code>/</code>
 |rmath_t_tl_idiv
@@ -110,8 +110,8 @@ Entries without Command Names or Code denote currently-unused chars.
 |
 |-
 |<code>:</code>
-|
-|
+|rcore_t_len_s2
+|t=len(stack2)
 |-
 |<code>;</code>
 |
