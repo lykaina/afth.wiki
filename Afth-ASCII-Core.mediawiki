@@ -221,6 +221,10 @@ Entries without Command Names or Code denote currently-unused chars.
 |rxtra_t_uptime_ns
 |t=time.monotonic_ns()%1000000000
 |-
+|<code>V</code>
+|
+|
+|-
 |<code>W</code>
 |rxtio_t_in_int
 |codeblock that inputs a base-10 int and stores it to t
