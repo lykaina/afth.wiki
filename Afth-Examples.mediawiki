@@ -1,14 +1,38 @@
 =Afth/Examples=
 
+==Dictionary Code==
+
+This is the dictionary as used in all examples:
+
+ :A+ sLs+S
+ :A- s-Ls+S
+ :A* sLs*S
+ :A/ sLs/S
+ :A% sLs%S
+ :Ic wS
+ :Oc sy
+ :Id WS
+ :Od sY
+ :Ih mS
+ :Oh sM
+ :END _q
+ :ABS s|S
+ :NEG s|-S
+ :DUP sSS
+ :L_NZ sK_j
+ :JNZ_r sFsKfj
+ :JUMPr sF_^Kfj
+ :JUMP sF_^KfJ
+ :DROP s_
+ :T#OUT svFsyfS
+ :PUSH S
+
 ==Examples==
 
 ===Hello, World!===
 
 A simple Hello World:
 
- :T#OUT svFsyfS
- :DUP sSS
- :L_NZ sK_j
  +0a
  "Hello, World!
  +0e
@@ -49,7 +73,6 @@ Which can be simplified to this by removing 'Ss' sequences:
 
 A simple Cat program:
 
- :LOOP _^K_j
  Ic Oc LOOP
 
 Without "Words":
@@ -64,7 +87,6 @@ Above simplified to not have 'Ss' sequences:
 
 Similar to the Cat program, the Echo program outputs input, but then quits after outputting an LF
 
- :DUP sSS
  Ic DUP Oc !sF_^<<^<-Lf+K_j
  END
 
@@ -85,8 +107,6 @@ Since the 'y' instruction does not change the value of the line-scope variable '
 
 Another way of writing the Echo program is:
 
- :DUP sSS
- :L_NZ sK_j
  Ic DUP Oc +0a A- L_NZ
  END
 
@@ -95,18 +115,13 @@ Which, when fully simplified, is:
  !wSy +0a !s-Ls+K_j
  !_q
 
-===Calculator===
+===Calculator Precursor===
 
-This is a 5-function RPN Calculator. I won't bother simplifying it.
+This is a precursor to a 5-function RPN Calculator. I won't bother simplifying it.
 
- :T#OUT svFsyfS
- :DUP sSS
- :L_NZ sK_j
- :JNZ_r sFsKfj
- :DROP s_
  +0a
- "RPN CALC
- +09
+ "CALC
+ +05
  T#OUT DUP L_NZ
  Id Id Ic Ic DROP
  DUP '+ A- +01 JNZ_r DROP A+ Od END
@@ -117,5 +132,35 @@ This is a 5-function RPN Calculator. I won't bother simplifying it.
  +0a
  "Error...
  +09
+ T#OUT DUP L_NZ
+ END
+
+===RPN Calculator===
+
+This is the second version of the 5-function RPN Calculator.
+
+At end of line, the characters " 0 ." must be present to view result and auto-quit.
+
+ +0a
+ "RPN CALC
+ +09
+ T#OUT DUP L_NZ
+ Id Id Ic Ic DROP +02 JUMPr
+ Id Ic Ic DROP
+ DUP '. A- +02 JNZ_r
+ DROP DROP Od END
+ DUP '+ A- +02 JNZ_r
+ DROP A+ +04 NEG JUMPr
+ DUP '- A- +02 JNZ_r
+ DROP A- +06 NEG JUMPr
+ DUP '* A- +02 JNZ_r
+ DROP A* +08 NEG JUMPr
+ DUP '/ A- +02 JNZ_r
+ DROP A/ +0a NEG JUMPr
+ DUP '% A- +02 JNZ_r
+ DROP A% +0c NEG JUMPr
+ DROP +0a
+ "NO MATCH...
+ +0c
  T#OUT DUP L_NZ
  END
