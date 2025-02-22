@@ -126,6 +126,8 @@ If no jump is made, the program will auto-jump to the next line after execution 
 
 The code <code>_^K_j</code> at the end of a line forces the program into an infinite loop on current line.
 
+Due to a bug in the reference interpreter, no more than one jump should be on any given line.
+
 ==Core Instructions==
 
 [[Afth/ASCII-Core|Click here for a copy of this table, ASCII-Sorted]]
@@ -386,74 +388,6 @@ The code <code>_^K_j</code> at the end of a line forces the program into an infi
 |<code>E</code>
 |rmeta_t_var
 |value of var with name (in varnum format) in t is stored to t.
-|}
-
-==Predefined Words==
-
-{| class="wikitable"
-!Word
-!Char String
-!Meaning
-|-
-|<code>NUL</code>
-|<code> </code>
-|Does Nothing
-|-
-|<code>A+</code>
-|<code>sLs+S</code>
-|Addition
-|-
-|<code>A-</code>
-|<code>s-Ls+S</code>
-|Subtraction
-|-
-|<code>A*</code>
-|<code>sLs*S</code>
-|Multiplication
-|-
-|<code>A/</code>
-|<code>sLs/S</code>
-|Int Division
-|-
-|<code>A%</code>
-|<code>sLs%S</code>
-|Modulus
-|-
-|<code>Ic</code>
-|<code>wS</code>
-|Char in
-|-
-|<code>Oc</code>
-|<code>sy</code>
-|Char out
-|-
-|<code>Id</code>
-|<code>WS</code>
-|Int in (dec)
-|-
-|<code>Od</code>
-|<code>sY</code>
-|Int out (dec)
-|-
-|<code>Ih</code>
-|<code>mS</code>
-|Int in (hex)
-|-
-|<code>Oh</code>
-|<code>sM</code>
-|Int out (hex)
-|-
-|<code>END</code>
-|<code>_q</code>
-|Quits Program
-|-
-|<code>ABS</code>
-|<code>s|S</code>
-|Makes num on top of stack positive.
-|-
-|<code>NEG</code>
-|<code>s|-S</code>
-|Makes num on top of stack negative.
 |}
 
 ==Examples==
