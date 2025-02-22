@@ -6,14 +6,24 @@
 
 A simple Hello World:
 
- :RUN svFsyfSK_j
+ :T#OUT svFsyfS
+ :DUP sSS
+ :L_NZ sK_j
  +0a
  "Hello, World!
  +0e
- RUN
+ T#OUT DUP L_NZ
  END
 
 The above without "words":
+
+ +0a
+ "Hello, World!
+ +0e
+ !svFsyfS !sSS !sK_j
+ !_q
+
+Which can be simplified to this by removing 'Ss' sequences:
 
  +0a
  "Hello, World!
@@ -30,10 +40,6 @@ This adds two base-10 numbers and outputs the result in base-10:
 The above without "words":
 
  !WS !WS !sLs+S !sY !_q
-
-Which is equivalent to:
-
- !WSWSsLs+SsY_q
 
 Which can be simplified to this by removing 'Ss' sequences:
 
@@ -88,3 +94,28 @@ Which, when fully simplified, is:
 
  !wSy +0a !s-Ls+K_j
  !_q
+
+===Calculator===
+
+This is a 5-function RPN Calculator. I won't bother simplifying it.
+
+ :T#OUT svFsyfS
+ :DUP sSS
+ :L_NZ sK_j
+ :JNZ_r sFsKfj
+ :DROP s_
+ +0a
+ "RPN CALC
+ +09
+ T#OUT DUP L_NZ
+ Id Id Ic Ic DROP
+ DUP '+ A- +01 JNZ_r DROP A+ Od END
+ DUP '- A- +01 JNZ_r DROP A- Od END
+ DUP '* A- +01 JNZ_r DROP A* Od END
+ DUP '/ A- +01 JNZ_r DROP A/ Od END
+ DUP '% A- +01 JNZ_r DROP A% Od END
+ +0a
+ "Error...
+ +09
+ T#OUT DUP L_NZ
+ END
