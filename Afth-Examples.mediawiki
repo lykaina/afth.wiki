@@ -32,7 +32,7 @@ This is the dictionary as used in all examples:
 
 ==Examples==
 
-===[[Hello, World!]]===
+===Hello, World!===
 
 A simple Hello World:
 
