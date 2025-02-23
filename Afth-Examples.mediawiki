@@ -21,39 +21,27 @@ This is the dictionary as used in all examples:
  :DUP sSS
  :L_NZ sK_j
  :JNZ_r sFsKfj
- :JUMPr sF_^Kfj
- :JUMP sF_^KfJ
+ :JUMPr sF_1Kfj
+ :JUMP sF_1KfJ
  :DROP s_
- :T#OUT svFsyfS
  :PUSH S
+ :JSiGr sF.Zfj
+ :Si .S
+ :CR _1101S
+ :LF _1010S
 
 ==Examples==
 
-===Hello, World!===
+===[[Hello, World!]]===
 
 A simple Hello World:
 
- +0a
+ LF
  "Hello, World!
- +0e
- T#OUT DUP L_NZ
+ +02 JSiGr
+ +02 JUMPr
+ Oc +02 NEG JUMPr
  END
-
-The above without "words":
-
- +0a
- "Hello, World!
- +0e
- !svFsyfS !sSS !sK_j
- !_q
-
-Which can be simplified to this by removing 'Ss' sequences:
-
- +0a
- "Hello, World!
- +0e
- !svFsyfSK_j
- !_q
 
 ===Add Two Numbers===
 
@@ -69,82 +57,31 @@ Which can be simplified to this by removing 'Ss' sequences:
 
  !WSWLs+Y_q
 
-===Cat===
-
-A simple Cat program:
-
- Ic Oc LOOP
-
-Without "Words":
-
- !wS !sy !_^K_j
-
-Above simplified to not have 'Ss' sequences:
-
- !wy_^K_j
-
 ===Echo===
 
 Similar to the Cat program, the Echo program outputs input, but then quits after outputting an LF
 
- Ic DUP Oc !sF_^<<^<-Lf+K_j
- END
-
-Above without words:
-
- !wS !sSS !sy !sF_^<<^<-Lf+K_j
- !_q
-
-Above without 'Ss' sequences:
-
- !wSysF_^<<^<-Lf+K_j
- !_q
-
-Since the 'y' instruction does not change the value of the line-scope variable 't', the above can be simplified to this:
-
- !wyF_^<<^<-Lf+K_j
- !_q
-
-Another way of writing the Echo program is:
-
- Ic DUP Oc +0a A- L_NZ
+ Ic DUP Oc LF A- L_NZ
  END
 
 Which, when fully simplified, is:
 
- !wSy +0a !s-Ls+K_j
+ !wSy_1010-Ls+K_j
  !_q
-
-===Calculator Precursor===
-
-This is a precursor to a 5-function RPN Calculator. I won't bother simplifying it.
-
- +0a
- "CALC
- +05
- T#OUT DUP L_NZ
- Id Id Ic Ic DROP
- DUP '+ A- +01 JNZ_r DROP A+ Od END
- DUP '- A- +01 JNZ_r DROP A- Od END
- DUP '* A- +01 JNZ_r DROP A* Od END
- DUP '/ A- +01 JNZ_r DROP A/ Od END
- DUP '% A- +01 JNZ_r DROP A% Od END
- +0a
- "Error...
- +09
- T#OUT DUP L_NZ
- END
 
 ===RPN Calculator===
 
-This is the second version of the 5-function RPN Calculator.
+This is v2 of a single-line five-function RPN Calculator.
+
+The chars for the five functions are: + - * / %
 
 At end of line, the characters " 0 ." must be present to view result and auto-quit.
 
- +0a
+ LF
  "RPN CALC
- +09
- T#OUT DUP L_NZ
+ +02 JSiGr
+ +02 JUMPr
+ Oc +02 NEG JUMPr
  Id Id Ic Ic DROP +02 JUMPr
  Id Ic Ic DROP
  DUP '. A- +02 JNZ_r
@@ -159,8 +96,9 @@ At end of line, the characters " 0 ." must be present to view result and auto-qu
  DROP A/ +0a NEG JUMPr
  DUP '% A- +02 JNZ_r
  DROP A% +0c NEG JUMPr
- DROP +0a
- "NO MATCH...
- +0c
- T#OUT DUP L_NZ
+ DROP LF
+ "ERROR...
+ +02 JSiGr
+ +02 JUMPr
+ Oc +02 NEG JUMPr
  END
