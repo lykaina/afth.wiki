@@ -122,9 +122,9 @@ When called, prefix character determines action:
 
 When jumping from one line to another or to the beginning of the same line, any further instructions in the current word or later words on that line are ignored.
 
-If no jump is made, the program will auto-jump to the next line after execution of the line is complete, as if the code <code>_^K_^j</code> were present at the end of the line.
+If no jump is made, the program will auto-jump to the next line after execution of the line is complete, as if the code <code>_1K_1j</code> were present at the end of the line.
 
-The code <code>_^K_j</code> at the end of a line forces the program into an infinite loop on current line.
+The code <code>_1K_j</code> at the end of a line forces the program into an infinite loop on current line.
 
 Due to a bug in the reference interpreter, no more than one jump should be on any given line.
 
@@ -269,21 +269,13 @@ Due to a bug in the reference interpreter, no more than one jump should be on an
 |rcore_t_zero
 |t=0
 |-
-|<code>^</code>
-|rcore_t_inc
-|t=t+1
-|-
-|<code>v</code>
-|rcore_t_dec
-|t=t-1
-|-
-|<code><</code>
+|<code>0</code>
 |rcore_t_shl
 |t=t*2
 |-
-|<code>></code>
-|rcore_t_shr
-|t=t//2
+|<code>1</code>
+|rcore_t_shl_inc
+|t=t*2+1
 |-
 |<code>|</code>
 |rcore_t_abs
