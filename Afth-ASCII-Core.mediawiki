@@ -146,12 +146,12 @@ Entries without Command Names or Code denote currently-unused chars.
 |b[tl]=t
 |-
 |<code>C</code>
-|rbarr_t_varnum_tl_b
-|get varnum from t%4+1 chars in array b starting at index tl ; store varnum to t
+|rbarr_tk_varnum_tl_b
+|get varnum from t%4+1 chars in array b starting at index tl ; store varnum to tk
 |-
 |<code>D</code>
-|rbarr_var_b
-|make new var with name (in varnum format) in b[t] and value of b[t+1]
+|rbarr_var_new
+|make new var with name (in varnum format) in tk and value of tl
 |-
 |<code>E</code>
 |rmeta_t_var
@@ -274,12 +274,12 @@ Entries without Command Names or Code denote currently-unused chars.
 |t=b[tl]
 |-
 |<code>c</code>
-|rbarr_t_wordnum_tl_b
-|get wordnum from t%4+2 chars in array b starting at index tl ; store wordnum to t
+|rbarr_tk_wordnum_tl_b
+|get wordnum from t%4+2 chars in array b starting at index tl ; store wordnum to tk
 |-
 |<code>d</code>
-|rbarr_word_b
-|make new word with name (in wordnum form) in b[t] and valid chars starting at b[t+1] 
+|rbarr_word_new
+|make new word with name (in wordnum form) in tk and valid chars in b[] starting at b[tl] 
 |-
 |<code>e</code>
 |rmeta_run_word_t

@@ -70,7 +70,7 @@ As Afth lacks interactivity, there is no core instruction that views the stack c
 
 ===Arrays===
 
-There is a single array of signed 32-bit ints with 16384 elements.
+There is a single array of signed 32-bit ints with 256 elements.
 
 ===Words===
 
@@ -318,20 +318,20 @@ Due to a bug in the reference interpreter, no more than one jump should be on an
 |b[tl]=t
 |-
 |<code>c</code>
-|rbarr_t_wordnum_tl_b
-|get wordnum from t%4+2 chars in array b starting at index tl ; store wordnum to t
+|rbarr_tk_wordnum_tl_b
+|get wordnum from t%4+2 chars in array b starting at index tl ; store wordnum to tk
 |-
 |<code>C</code>
-|rbarr_t_varnum_tl_b
-|get varnum from t%4+1 chars in array b starting at index tl ; store varnum to t
+|rbarr_tk_varnum_tl_b
+|get varnum from t%4+1 chars in array b starting at index tl ; store varnum to tk
 |-
 |<code>d</code>
-|rbarr_word_b
-|make new word with name (in wordnum form) in b[t] and valid chars starting at b[t+1] 
+|rbarr_word_new
+|make new word with name (in wordnum form) in tk and valid chars in b[] starting at b[tl] 
 |-
 |<code>D</code>
-|rbarr_var_b
-|make new var with name (in varnum format) in b[t] and value of b[t+1]
+|rbarr_var_new
+|make new var with name (in varnum format) in tk and value of tl
 |-
 |<code>u</code>
 |rxtra_t_uptime_s
